@@ -252,3 +252,6 @@ This project ships with **synthetic** transaction and label generators
 pipeline can be built, run, and evaluated without real payment data. See
 `docs/LIMITATIONS.md` — this must not be mistaken for validated real-world
 performance.
+
+## Author 
+Krutika Bhoi
