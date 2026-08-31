@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_31d118e0bc88_1788178298",
+  "created_at": "2026-08-31T12:11:38.365491+00:00",
+  "transaction": {
+    "transaction_id": "txn_31d118e0bc88",
+    "customer_id": "cust_00180",
+    "amount": 1717.52,
+    "currency": "INR",
+    "payment_method": "emi",
+    "status": "failed",
+    "failure_code": "insufficient_funds",
+    "retry_count": 0,
+    "customer_tenure_days": 1326,
+    "previous_successful_payments": 9,
+    "is_subscription": false,
+    "hour_of_day": 6,
+    "day_of_week": 4,
+    "amount_vs_customer_avg": 2.1224563773870924,
+    "days_since_last_failure": 64.65555555555555,
+    "failure_rate_30d": 0.3333333333333333,
+    "retry_success_rate_by_code": 0.7833333333333333,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.184,
+    "rule_based_confidence": 0.35,
+    "ml_confidence": 0.0179,
+    "recommended_action": "send_reminder",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code 'insufficient_funds' has a moderate historical recovery rate; proceeding with send reminder.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Combined confidence 0.18 is below the autonomous action threshold of 0.70.",
+  "status": "open"
+}

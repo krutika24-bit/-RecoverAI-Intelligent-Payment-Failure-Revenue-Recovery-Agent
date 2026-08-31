@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_dca64161cb98_1788178259",
+  "created_at": "2026-08-31T12:10:59.575829+00:00",
+  "transaction": {
+    "transaction_id": "txn_dca64161cb98",
+    "customer_id": "cust_00057",
+    "amount": 1302.0,
+    "currency": "USD",
+    "payment_method": "upi",
+    "status": "failed",
+    "failure_code": "bank_decline",
+    "retry_count": 0,
+    "customer_tenure_days": 1011,
+    "previous_successful_payments": 23,
+    "is_subscription": true,
+    "hour_of_day": 2,
+    "day_of_week": 3,
+    "amount_vs_customer_avg": 0.9625273118562205,
+    "days_since_last_failure": 9.854861111111111,
+    "failure_rate_30d": 0.6666666666666666,
+    "retry_success_rate_by_code": 0.8849557522123894,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.5535,
+    "rule_based_confidence": 0.33,
+    "ml_confidence": 0.777,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "This customer has failed a high proportion of attempts recently, lowering confidence in any single automated action. Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

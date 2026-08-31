@@ -1,0 +1,75 @@
+transaction_id,customer_id,amount,currency,payment_method,status,failure_code,failure_reason,attempted_at,retry_count,customer_tenure_days,previous_successful_payments,is_subscription,_reject_reason
+txn_69d5ce76d1ea,cust_00250,787.19,INR,carrier_pigeon,failed,card_expired,Card on file has expired,2026-08-27T13:51:00,0,1436,6,False,unknown_payment_method:carrier_pigeon
+txn_8c1e0b3c8285,cust_00047,543.25,INR,carrier_pigeon,success,,,2026-08-22T18:09:00,2,520,29,True,unknown_payment_method:carrier_pigeon
+txn_cad2b1bb3b6d,cust_00245,,USD,card,success,,,2026-05-22T00:24:00,2,792,23,True,missing_or_invalid_amount
+txn_16453ecd579c,cust_00114,,INR,card,success,,,2026-07-25T23:43:00,0,1244,43,False,missing_or_invalid_amount
+txn_5fbf4c99ca16,cust_00050,1440.89,INR,carrier_pigeon,success,,,2026-01-23T12:42:00,0,977,20,False,unknown_payment_method:carrier_pigeon
+txn_e860c96284c5,cust_00063,,INR,card,success,,,2026-04-26T11:05:00,0,772,43,False,missing_or_invalid_amount
+txn_f10e6ce53926,,410.45,USD,wallet,success,,,2026-06-08T20:42:00,0,13,34,False,missing_customer_id
+txn_32e0bb9a2c44,cust_00215,,INR,card,success,,,2026-07-15T15:49:00,1,138,0,True,missing_or_invalid_amount
+txn_60f881b39399,cust_00231,137.17,USD,netbanking,success,,,not-a-date,0,670,5,False,malformed_attempted_at
+txn_db7018b1214c,cust_00015,,INR,upi,success,,,2026-05-10T12:08:00,0,411,53,True,missing_or_invalid_amount
+txn_f09e2b1506f3,,1042.01,USD,netbanking,success,,,2026-07-04T00:41:00,0,857,25,False,missing_customer_id
+txn_5314194933e4,cust_00114,,INR,card,failed,network_error,Gateway/network timeout during processing,2026-03-22T03:31:00,1,844,2,False,missing_or_invalid_amount
+txn_f7e6bfab15b7,cust_00172,51.92,INR,carrier_pigeon,success,,,2026-03-15T21:16:00,2,604,13,False,unknown_payment_method:carrier_pigeon
+txn_7488da3321e1,cust_00027,859.23,USD,carrier_pigeon,success,,,2026-02-27T23:41:00,1,1425,18,False,unknown_payment_method:carrier_pigeon
+txn_bf59fb7c7816,cust_00009,2579.11,USD,card,success,,,not-a-date,0,452,38,False,malformed_attempted_at
+txn_0f0c2ca9b527,,29.55,INR,emi,success,,,2026-05-17T02:11:00,1,1148,59,False,missing_customer_id
+txn_a16e0b422773,cust_00188,107.51,USD,emi,success,,,not-a-date,1,327,24,False,malformed_attempted_at
+txn_3d1618ab4b6e,cust_00054,59.48,INR,carrier_pigeon,success,,,2026-01-10T04:54:00,1,611,21,False,unknown_payment_method:carrier_pigeon
+txn_5c4a5e7c6ec6,cust_00091,,INR,emi,failed,fraud_suspected,Transaction flagged by fraud detection rules,2026-06-11T15:31:00,0,1451,18,False,missing_or_invalid_amount
+txn_6f657ff9be56,cust_00057,560.94,USD,carrier_pigeon,failed,fraud_suspected,Transaction flagged by fraud detection rules,2026-02-28T02:26:00,1,969,53,False,unknown_payment_method:carrier_pigeon
+txn_3409ce494adb,cust_00235,111.33,USD,carrier_pigeon,success,,,2026-01-25T14:42:00,0,1199,5,False,unknown_payment_method:carrier_pigeon
+txn_8354c2a96556,cust_00001,100.8,USD,carrier_pigeon,success,,,2026-06-28T22:31:00,0,1329,41,True,unknown_payment_method:carrier_pigeon
+txn_cc0f2221fefd,cust_00007,76.11,INR,carrier_pigeon,pending,,,2026-01-20T07:12:00,0,128,40,False,unknown_payment_method:carrier_pigeon
+txn_84671b1817cd,cust_00068,301.94,INR,netbanking,success,,,not-a-date,0,201,7,True,malformed_attempted_at
+txn_b097df0efe9a,cust_00229,359.67,INR,carrier_pigeon,failed,card_expired,Card on file has expired,2026-06-12T16:41:00,2,631,28,True,unknown_payment_method:carrier_pigeon
+txn_8977c1fa69e3,cust_00165,2945.26,USD,carrier_pigeon,success,,,2026-04-24T23:56:00,0,650,41,False,unknown_payment_method:carrier_pigeon
+txn_a43f79584f4b,,158.5,INR,wallet,success,,,2026-05-04T02:21:00,0,316,58,True,missing_customer_id
+txn_cbc679cb5c85,,284.0,USD,upi,failed,bank_decline,Issuing bank declined the transaction,2026-07-28T00:52:00,2,572,11,True,missing_customer_id
+txn_8c2fba8d697e,,506.54,INR,upi,failed,network_error,Gateway/network timeout during processing,2026-07-27T23:14:00,0,5,13,False,missing_customer_id
+txn_8bcab379fdce,cust_00028,173.32,USD,upi,success,,,not-a-date,2,975,7,True,malformed_attempted_at
+txn_4f116a3ed91a,cust_00033,,USD,emi,success,,,2026-08-04T20:58:00,0,660,13,True,missing_or_invalid_amount
+txn_1eb612f5231d,,248.8,USD,emi,success,,,2026-04-26T05:38:00,1,484,36,True,missing_customer_id
+txn_ca191ac53a96,cust_00180,398.85,INR,carrier_pigeon,success,,,2026-06-22T20:54:00,2,636,46,False,unknown_payment_method:carrier_pigeon
+txn_03a60832e340,,164.28,INR,emi,failed,bank_decline,Issuing bank declined the transaction,2026-02-28T20:11:00,2,101,14,True,missing_customer_id
+txn_438ab592943c,cust_00236,736.77,INR,carrier_pigeon,success,,,2026-07-13T00:10:00,0,896,55,False,unknown_payment_method:carrier_pigeon
+txn_9b6380995a57,,481.43,USD,netbanking,success,,,2026-02-23T23:33:00,0,645,28,False,missing_customer_id
+txn_add2dfcdf86e,,128.1,INR,wallet,pending,,,2026-08-27T00:08:00,1,811,51,False,missing_customer_id
+txn_65fa6ffcbe4a,cust_00042,329.37,USD,carrier_pigeon,failed,insufficient_funds,Customer's account had insufficient balance,2026-01-24T16:23:00,1,229,60,False,unknown_payment_method:carrier_pigeon
+txn_ccd9b4049b1e,cust_00202,400.76,USD,carrier_pigeon,success,,,2026-06-10T11:58:00,0,58,50,True,unknown_payment_method:carrier_pigeon
+txn_20cd88f60697,cust_00214,1323.51,INR,wallet,pending,,,not-a-date,1,884,11,False,malformed_attempted_at
+txn_ff0059327f1e,cust_00227,885.32,INR,carrier_pigeon,success,,,2026-07-22T12:27:00,0,418,9,True,unknown_payment_method:carrier_pigeon
+txn_89d9bb226b5a,,66.05,INR,emi,failed,fraud_suspected,Transaction flagged by fraud detection rules,2026-01-21T13:56:00,1,85,33,True,missing_customer_id
+txn_983c9a360d75,,177.14,USD,upi,failed,card_expired,Card on file has expired,2026-03-12T07:45:00,1,1229,56,False,missing_customer_id
+txn_7a05c61cd5ff,cust_00011,119.1,INR,card,failed,network_error,Gateway/network timeout during processing,not-a-date,0,1456,35,True,malformed_attempted_at
+txn_14d270cb6160,,361.59,USD,upi,success,,,2026-04-16T03:56:00,0,572,11,False,missing_customer_id
+txn_335fdd1d066b,cust_00062,394.37,INR,carrier_pigeon,success,,,2026-05-24T00:44:00,1,280,14,False,unknown_payment_method:carrier_pigeon
+txn_72ec895ac016,cust_00106,,INR,upi,success,,,2026-05-21T14:45:00,2,439,13,False,missing_or_invalid_amount
+txn_8ce24126b417,cust_00217,449.52,USD,carrier_pigeon,failed,fraud_suspected,Transaction flagged by fraud detection rules,2026-01-22T09:22:00,1,937,51,False,unknown_payment_method:carrier_pigeon
+txn_d74ab6e1782e,,71.19,INR,upi,success,,,2026-06-20T09:49:00,0,360,6,True,missing_customer_id
+txn_c331958e975f,,734.98,USD,upi,success,,,2026-08-09T00:36:00,0,1221,18,False,missing_customer_id
+txn_43f7815bfcf4,cust_00031,1229.18,INR,emi,success,,,not-a-date,1,1038,23,False,malformed_attempted_at
+txn_103287e357fb,cust_00165,223.45,INR,carrier_pigeon,success,,,2026-05-31T10:53:00,0,406,46,False,unknown_payment_method:carrier_pigeon
+txn_4e1aa42bee4f,cust_00235,106.74,USD,carrier_pigeon,success,,,2026-03-26T23:37:00,0,678,1,False,unknown_payment_method:carrier_pigeon
+txn_66a6adf8ed21,,47.56,USD,emi,success,,,2026-05-19T10:06:00,1,550,49,False,missing_customer_id
+txn_a6cc5d8e7240,cust_00059,56.92,USD,carrier_pigeon,failed,network_error,Gateway/network timeout during processing,2026-02-21T01:02:00,1,1215,20,False,unknown_payment_method:carrier_pigeon
+txn_5c8288a2ac6b,cust_00072,3096.76,INR,upi,success,,,not-a-date,2,1284,47,True,malformed_attempted_at
+txn_55072be13196,cust_00041,,USD,wallet,success,,,2026-02-04T00:08:00,1,220,13,True,missing_or_invalid_amount
+txn_1c082d923a54,cust_00103,135.12,USD,carrier_pigeon,success,,,2026-05-23T17:03:00,0,273,53,False,unknown_payment_method:carrier_pigeon
+txn_4662f4257cc8,cust_00151,1401.88,INR,emi,success,,,not-a-date,2,407,7,False,malformed_attempted_at
+txn_c0304569d22d,,69.34,INR,card,failed,bank_decline,Issuing bank declined the transaction,2026-01-06T23:47:00,1,493,50,False,missing_customer_id
+txn_ab733c8ebdf8,cust_00008,341.07,USD,carrier_pigeon,success,,,2026-01-08T01:06:00,0,683,51,False,unknown_payment_method:carrier_pigeon
+txn_32971fbe1195,cust_00155,93.42,INR,emi,success,,,not-a-date,0,1069,9,False,malformed_attempted_at
+txn_a8cfb9dcce1d,cust_00108,158.89,INR,carrier_pigeon,success,,,2026-01-26T23:43:00,2,375,25,False,unknown_payment_method:carrier_pigeon
+txn_263086ae7358,cust_00023,2109.26,USD,carrier_pigeon,success,,,2026-06-04T23:48:00,0,525,36,False,unknown_payment_method:carrier_pigeon
+txn_86e268a86fc8,cust_00043,146.67,USD,netbanking,success,,,not-a-date,1,827,36,False,malformed_attempted_at
+txn_8e39cd084407,cust_00001,,USD,netbanking,success,,,2026-01-01T13:47:00,1,44,10,True,missing_or_invalid_amount
+txn_9c72ea400ee9,,724.44,USD,netbanking,success,,,2026-01-14T19:09:00,0,913,56,True,missing_customer_id
+txn_60210d4d4346,cust_00222,,INR,emi,failed,fraud_suspected,Transaction flagged by fraud detection rules,2026-02-21T19:33:00,0,316,8,False,missing_or_invalid_amount
+txn_9eb911ee6358,cust_00154,13.13,USD,upi,failed,network_error,Gateway/network timeout during processing,not-a-date,0,356,51,False,malformed_attempted_at
+txn_fd76811138de,cust_00223,,INR,card,pending,,,2026-01-13T11:24:00,0,1358,47,False,missing_or_invalid_amount
+txn_825d9269f26b,cust_00083,750.39,INR,emi,failed,insufficient_funds,Customer's account had insufficient balance,not-a-date,2,633,59,False,malformed_attempted_at
+txn_2d89cfd4191a,cust_00233,,USD,upi,success,,,2026-03-03T23:09:00,0,617,32,True,missing_or_invalid_amount
+txn_e43c5011bc4d,cust_00099,344.87,USD,carrier_pigeon,success,,,2026-04-20T05:10:00,0,1450,23,False,unknown_payment_method:carrier_pigeon
+txn_d0eeaa2db43c,cust_00020,,INR,wallet,failed,bank_decline,Issuing bank declined the transaction,2026-01-27T08:32:00,0,938,20,False,missing_or_invalid_amount

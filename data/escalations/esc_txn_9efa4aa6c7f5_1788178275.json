@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_9efa4aa6c7f5_1788178275",
+  "created_at": "2026-08-31T12:11:15.276830+00:00",
+  "transaction": {
+    "transaction_id": "txn_9efa4aa6c7f5",
+    "customer_id": "cust_00105",
+    "amount": 81.53,
+    "currency": "INR",
+    "payment_method": "netbanking",
+    "status": "failed",
+    "failure_code": "fraud_suspected",
+    "retry_count": 0,
+    "customer_tenure_days": 310,
+    "previous_successful_payments": 43,
+    "is_subscription": false,
+    "hour_of_day": 15,
+    "day_of_week": 2,
+    "amount_vs_customer_avg": 0.10735004832266372,
+    "days_since_last_failure": 46.39791666666667,
+    "failure_rate_30d": 1.0,
+    "retry_success_rate_by_code": 0.8421052631578947,
+    "is_high_risk_failure_code": 1,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.0347,
+    "rule_based_confidence": 0.05,
+    "ml_confidence": 0.0194,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Transaction was flagged as suspected fraud \u2014 this must always go to a human, never an automated action.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

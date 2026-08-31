@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_c601a2aadfa3_1788178357",
+  "created_at": "2026-08-31T12:12:37.908234+00:00",
+  "transaction": {
+    "transaction_id": "txn_c601a2aadfa3",
+    "customer_id": "cust_00006",
+    "amount": 877.51,
+    "currency": "USD",
+    "payment_method": "card",
+    "status": "failed",
+    "failure_code": "bank_decline",
+    "retry_count": 1,
+    "customer_tenure_days": 271,
+    "previous_successful_payments": 8,
+    "is_subscription": false,
+    "hour_of_day": 6,
+    "day_of_week": 4,
+    "amount_vs_customer_avg": 1.5491325397981297,
+    "days_since_last_failure": 9999.0,
+    "failure_rate_30d": 1.0,
+    "retry_success_rate_by_code": 0.7916666666666666,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.2746,
+    "rule_based_confidence": 0.33,
+    "ml_confidence": 0.2192,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "This customer has failed a high proportion of attempts recently, lowering confidence in any single automated action. Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

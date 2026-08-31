@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_e9debf6f0bbd_1788178317",
+  "created_at": "2026-08-31T12:11:57.441128+00:00",
+  "transaction": {
+    "transaction_id": "txn_e9debf6f0bbd",
+    "customer_id": "cust_00248",
+    "amount": 78.24,
+    "currency": "USD",
+    "payment_method": "wallet",
+    "status": "failed",
+    "failure_code": "network_error",
+    "retry_count": 1,
+    "customer_tenure_days": 635,
+    "previous_successful_payments": 57,
+    "is_subscription": false,
+    "hour_of_day": 4,
+    "day_of_week": 2,
+    "amount_vs_customer_avg": 0.12591255292441209,
+    "days_since_last_failure": 130.28680555555556,
+    "failure_rate_30d": 0.3333333333333333,
+    "retry_success_rate_by_code": 0.8173913043478261,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.7762,
+    "rule_based_confidence": 0.8,
+    "ml_confidence": 0.7523,
+    "recommended_action": "retry_payment",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Customer has already had 7 autonomous action(s) today, at the daily cap of 3.",
+  "status": "open"
+}

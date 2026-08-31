@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_7b7526794700_1788178359",
+  "created_at": "2026-08-31T12:12:39.190940+00:00",
+  "transaction": {
+    "transaction_id": "txn_7b7526794700",
+    "customer_id": "cust_00010",
+    "amount": 443.17,
+    "currency": "INR",
+    "payment_method": "netbanking",
+    "status": "failed",
+    "failure_code": "network_error",
+    "retry_count": 1,
+    "customer_tenure_days": 272,
+    "previous_successful_payments": 52,
+    "is_subscription": false,
+    "hour_of_day": 3,
+    "day_of_week": 2,
+    "amount_vs_customer_avg": 0.8646308486520445,
+    "days_since_last_failure": 46.99513888888889,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 1.0,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.7918,
+    "rule_based_confidence": 0.8,
+    "ml_confidence": 0.7837,
+    "recommended_action": "retry_payment",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Customer has already had 8 autonomous action(s) today, at the daily cap of 3.",
+  "status": "open"
+}

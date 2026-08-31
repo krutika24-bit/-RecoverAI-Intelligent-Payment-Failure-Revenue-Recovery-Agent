@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_ed63c6d2fe83_1788178249",
+  "created_at": "2026-08-31T12:10:49.194614+00:00",
+  "transaction": {
+    "transaction_id": "txn_ed63c6d2fe83",
+    "customer_id": "cust_00021",
+    "amount": 51.95,
+    "currency": "USD",
+    "payment_method": "netbanking",
+    "status": "failed",
+    "failure_code": "insufficient_funds",
+    "retry_count": 0,
+    "customer_tenure_days": 1233,
+    "previous_successful_payments": 42,
+    "is_subscription": true,
+    "hour_of_day": 8,
+    "day_of_week": 6,
+    "amount_vs_customer_avg": 0.14791720053529228,
+    "days_since_last_failure": 9999.0,
+    "failure_rate_30d": 0.3333333333333333,
+    "retry_success_rate_by_code": 0.7833333333333333,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "medium"
+  },
+  "scores": {
+    "combined_confidence": 0.1907,
+    "rule_based_confidence": 0.35,
+    "ml_confidence": 0.0315,
+    "recommended_action": "send_reminder",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code 'insufficient_funds' has a moderate historical recovery rate; proceeding with send reminder.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Combined confidence 0.19 is below the autonomous action threshold of 0.70.",
+  "status": "open"
+}

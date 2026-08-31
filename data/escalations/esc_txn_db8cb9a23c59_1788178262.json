@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_db8cb9a23c59_1788178262",
+  "created_at": "2026-08-31T12:11:02.607954+00:00",
+  "transaction": {
+    "transaction_id": "txn_db8cb9a23c59",
+    "customer_id": "cust_00069",
+    "amount": 1889.26,
+    "currency": "USD",
+    "payment_method": "wallet",
+    "status": "failed",
+    "failure_code": "fraud_suspected",
+    "retry_count": 0,
+    "customer_tenure_days": 1217,
+    "previous_successful_payments": 34,
+    "is_subscription": false,
+    "hour_of_day": 18,
+    "day_of_week": 2,
+    "amount_vs_customer_avg": 2.7023817121127767,
+    "days_since_last_failure": 35.81180555555556,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.8421052631578947,
+    "is_high_risk_failure_code": 1,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.0622,
+    "rule_based_confidence": 0.05,
+    "ml_confidence": 0.0745,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Transaction was flagged as suspected fraud \u2014 this must always go to a human, never an automated action.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

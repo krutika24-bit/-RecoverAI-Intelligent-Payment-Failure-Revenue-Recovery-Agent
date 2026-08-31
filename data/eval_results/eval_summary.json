@@ -1,0 +1,88 @@
+{
+  "n_generated": 500,
+  "n_after_validation": 479,
+  "n_rejected_in_validation": 19,
+  "decision_counts": {
+    "APPROVED": 418,
+    "REQUIRES_HUMAN_APPROVAL": 61
+  },
+  "action_counts": {
+    "no_action": 343,
+    "escalate_to_human": 135,
+    "retry_payment": 1
+  },
+  "avg_confidence_by_action": {
+    "escalate_to_human": 0.311,
+    "no_action": 0.0,
+    "retry_payment": 0.85
+  },
+  "calibration_by_confidence_bucket_simulated": {
+    "(0.0, 0.3]": 0.063,
+    "(0.3, 0.6]": 0.467,
+    "(0.6, 1.0]": 0.704
+  },
+  "n_high_disagreement_cases": 23,
+  "high_disagreement_sample": [
+    {
+      "transaction_id": "txn_a40e2283673a",
+      "rule_based_score": 0.05,
+      "ml_score": 0.6794,
+      "decision": "APPROVED"
+    },
+    {
+      "transaction_id": "txn_b293b1f2477d",
+      "rule_based_score": 0.48,
+      "ml_score": 0.9523,
+      "decision": "APPROVED"
+    },
+    {
+      "transaction_id": "txn_a9224c958931",
+      "rule_based_score": 0.16,
+      "ml_score": 0.8013,
+      "decision": "REQUIRES_HUMAN_APPROVAL"
+    },
+    {
+      "transaction_id": "txn_41a809e2da38",
+      "rule_based_score": 0.55,
+      "ml_score": 0.1301,
+      "decision": "REQUIRES_HUMAN_APPROVAL"
+    },
+    {
+      "transaction_id": "txn_f8b98eced43a",
+      "rule_based_score": 0.48,
+      "ml_score": 0.9446,
+      "decision": "APPROVED"
+    },
+    {
+      "transaction_id": "txn_793a7dbc3030",
+      "rule_based_score": 0.48,
+      "ml_score": 0.1637,
+      "decision": "APPROVED"
+    },
+    {
+      "transaction_id": "txn_25f0f670e749",
+      "rule_based_score": 0.55,
+      "ml_score": 0.0368,
+      "decision": "REQUIRES_HUMAN_APPROVAL"
+    },
+    {
+      "transaction_id": "txn_3e46375e9a25",
+      "rule_based_score": 0.55,
+      "ml_score": 0.2051,
+      "decision": "REQUIRES_HUMAN_APPROVAL"
+    },
+    {
+      "transaction_id": "txn_8aaa37e0a1e3",
+      "rule_based_score": 0.48,
+      "ml_score": 0.9305,
+      "decision": "APPROVED"
+    },
+    {
+      "transaction_id": "txn_7e2db2e18f86",
+      "rule_based_score": 0.55,
+      "ml_score": 0.1753,
+      "decision": "REQUIRES_HUMAN_APPROVAL"
+    }
+  ],
+  "note": "Evaluated on a FRESH synthetic batch (seed=999, different from dev data). Calibration numbers are against SIMULATED labels only \u2014 see docs/LIMITATIONS.md."
+}

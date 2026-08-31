@@ -1,0 +1,35 @@
+{
+  "ticket_id": "esc_t1_1788178190",
+  "created_at": "2026-08-31T12:09:50.933736+00:00",
+  "transaction": {
+    "transaction_id": "t1",
+    "customer_id": "c1",
+    "amount": 100.0,
+    "currency": "INR",
+    "payment_method": "card",
+    "status": "failed",
+    "failure_code": "network_error",
+    "retry_count": 0,
+    "customer_tenure_days": 30,
+    "previous_successful_payments": 5,
+    "is_subscription": false,
+    "hour_of_day": 10,
+    "day_of_week": 2,
+    "amount_vs_customer_avg": 1.0,
+    "days_since_last_failure": 9999,
+    "failure_rate_30d": 0.1,
+    "retry_success_rate_by_code": 0.6,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "medium"
+  },
+  "scores": {
+    "combined_confidence": 0.9,
+    "rule_based_confidence": 0.9,
+    "ml_confidence": null,
+    "recommended_action": "unknown_action_type",
+    "scoring_mode": "rule_based_only",
+    "explanation": "test"
+  },
+  "reason_for_escalation": "Unknown action 'unknown_action_type', routed to human as a safe default.",
+  "status": "open"
+}

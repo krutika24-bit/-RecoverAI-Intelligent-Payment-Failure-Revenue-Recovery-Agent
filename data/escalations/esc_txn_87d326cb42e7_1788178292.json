@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_87d326cb42e7_1788178292",
+  "created_at": "2026-08-31T12:11:32.341714+00:00",
+  "transaction": {
+    "transaction_id": "txn_87d326cb42e7",
+    "customer_id": "cust_00166",
+    "amount": 59.48,
+    "currency": "INR",
+    "payment_method": "upi",
+    "status": "failed",
+    "failure_code": "insufficient_funds",
+    "retry_count": 2,
+    "customer_tenure_days": 1425,
+    "previous_successful_payments": 46,
+    "is_subscription": true,
+    "hour_of_day": 7,
+    "day_of_week": 6,
+    "amount_vs_customer_avg": 0.06419111425759329,
+    "days_since_last_failure": 59.980555555555554,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.7833333333333333,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.2551,
+    "rule_based_confidence": 0.35,
+    "ml_confidence": 0.1603,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Retry count is already at or above the safe automated retry limit.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

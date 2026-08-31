@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_74468a62f4e9_1788178300",
+  "created_at": "2026-08-31T12:11:40.257295+00:00",
+  "transaction": {
+    "transaction_id": "txn_74468a62f4e9",
+    "customer_id": "cust_00188",
+    "amount": 612.26,
+    "currency": "INR",
+    "payment_method": "wallet",
+    "status": "failed",
+    "failure_code": "card_expired",
+    "retry_count": 1,
+    "customer_tenure_days": 13,
+    "previous_successful_payments": 15,
+    "is_subscription": false,
+    "hour_of_day": 3,
+    "day_of_week": 3,
+    "amount_vs_customer_avg": 1.1339781450003086,
+    "days_since_last_failure": 9999.0,
+    "failure_rate_30d": 1.0,
+    "retry_success_rate_by_code": 0.839622641509434,
+    "is_high_risk_failure_code": 1,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.0617,
+    "rule_based_confidence": 0.12,
+    "ml_confidence": 0.0034,
+    "recommended_action": "send_reminder",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "This customer has failed a high proportion of attempts recently, lowering confidence in any single automated action. Card has expired \u2014 a blind retry will not succeed; the customer needs to update payment details.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Combined confidence 0.06 is below the autonomous action threshold of 0.70.",
+  "status": "open"
+}

@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_bbd26f6c618e_1788178361",
+  "created_at": "2026-08-31T12:12:41.880834+00:00",
+  "transaction": {
+    "transaction_id": "txn_bbd26f6c618e",
+    "customer_id": "cust_00023",
+    "amount": 2756.87,
+    "currency": "INR",
+    "payment_method": "wallet",
+    "status": "failed",
+    "failure_code": "insufficient_funds",
+    "retry_count": 1,
+    "customer_tenure_days": 227,
+    "previous_successful_payments": 8,
+    "is_subscription": false,
+    "hour_of_day": 8,
+    "day_of_week": 2,
+    "amount_vs_customer_avg": 3.4196811496227566,
+    "days_since_last_failure": 9999.0,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.6785714285714286,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.2222,
+    "rule_based_confidence": 0.28,
+    "ml_confidence": 0.1643,
+    "recommended_action": "send_reminder",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Transaction value is high relative to this customer's norm \u2014 routed for review rather than fully automated action.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Combined confidence 0.22 is below the autonomous action threshold of 0.70.",
+  "status": "open"
+}

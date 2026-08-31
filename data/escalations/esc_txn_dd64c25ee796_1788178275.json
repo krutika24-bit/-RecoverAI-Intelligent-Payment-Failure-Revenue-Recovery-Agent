@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_dd64c25ee796_1788178275",
+  "created_at": "2026-08-31T12:11:15.643392+00:00",
+  "transaction": {
+    "transaction_id": "txn_dd64c25ee796",
+    "customer_id": "cust_00106",
+    "amount": 129.73,
+    "currency": "USD",
+    "payment_method": "netbanking",
+    "status": "failed",
+    "failure_code": "bank_decline",
+    "retry_count": 2,
+    "customer_tenure_days": 1239,
+    "previous_successful_payments": 31,
+    "is_subscription": true,
+    "hour_of_day": 3,
+    "day_of_week": 6,
+    "amount_vs_customer_avg": 0.18995812223621397,
+    "days_since_last_failure": 20.18402777777778,
+    "failure_rate_30d": 0.6666666666666666,
+    "retry_success_rate_by_code": 0.8849557522123894,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "medium"
+  },
+  "scores": {
+    "combined_confidence": 0.5138,
+    "rule_based_confidence": 0.33,
+    "ml_confidence": 0.6976,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "This customer has failed a high proportion of attempts recently, lowering confidence in any single automated action. Retry count is already at or above the safe automated retry limit.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

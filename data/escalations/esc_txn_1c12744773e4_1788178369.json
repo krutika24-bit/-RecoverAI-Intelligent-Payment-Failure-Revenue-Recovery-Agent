@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_1c12744773e4_1788178369",
+  "created_at": "2026-08-31T12:12:49.341336+00:00",
+  "transaction": {
+    "transaction_id": "txn_1c12744773e4",
+    "customer_id": "cust_00052",
+    "amount": 3353.48,
+    "currency": "INR",
+    "payment_method": "emi",
+    "status": "failed",
+    "failure_code": "network_error",
+    "retry_count": 0,
+    "customer_tenure_days": 210,
+    "previous_successful_payments": 56,
+    "is_subscription": false,
+    "hour_of_day": 19,
+    "day_of_week": 5,
+    "amount_vs_customer_avg": 4.0185339782944745,
+    "days_since_last_failure": 9999.0,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 1.0,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.66,
+    "rule_based_confidence": 0.64,
+    "ml_confidence": 0.6799,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Transaction value is high relative to this customer's norm \u2014 routed for review rather than fully automated action. Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

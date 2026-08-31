@@ -1,0 +1,34 @@
+# RecoverAI Guardrails Configuration
+# These values bound what the agent is allowed to do autonomously.
+# Anything outside these bounds is routed to a human, never silently executed.
+
+min_confidence_for_autonomous_action: 0.70
+
+# Disagreement between rule-based and ML scores beyond this threshold
+# forces human review regardless of either individual confidence
+max_score_disagreement: 0.35
+
+max_retry_attempts_per_transaction: 2
+
+max_autonomous_actions_per_customer_per_day: 3
+
+# Cooldown between recovery attempts on the SAME transaction
+cooldown_period_hours: 6
+
+# Actions that are ALWAYS allowed to fire without extra approval,
+# regardless of confidence (they are inherently safe / non-destructive)
+always_allowed_actions:
+  - escalate_to_human
+  - no_action
+
+# Per-action autonomy rules
+action_rules:
+  retry_payment:
+    max_amount_for_autonomous_execution: 5000   # currency-agnostic threshold for demo purposes
+    requires_min_confidence: 0.75
+  send_reminder:
+    max_amount_for_autonomous_execution: 50000
+    requires_min_confidence: 0.55
+  escalate_to_human:
+    max_amount_for_autonomous_execution: null    # no cap, always allowed
+    requires_min_confidence: 0.0

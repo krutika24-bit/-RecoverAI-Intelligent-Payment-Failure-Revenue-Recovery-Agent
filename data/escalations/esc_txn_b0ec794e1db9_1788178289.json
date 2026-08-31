@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_b0ec794e1db9_1788178289",
+  "created_at": "2026-08-31T12:11:29.875970+00:00",
+  "transaction": {
+    "transaction_id": "txn_b0ec794e1db9",
+    "customer_id": "cust_00159",
+    "amount": 322.31,
+    "currency": "USD",
+    "payment_method": "wallet",
+    "status": "failed",
+    "failure_code": "bank_decline",
+    "retry_count": 2,
+    "customer_tenure_days": 1472,
+    "previous_successful_payments": 47,
+    "is_subscription": false,
+    "hour_of_day": 2,
+    "day_of_week": 3,
+    "amount_vs_customer_avg": 0.5163031725308963,
+    "days_since_last_failure": 50.2,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.8849557522123894,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.5928,
+    "rule_based_confidence": 0.55,
+    "ml_confidence": 0.6356,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Retry count is already at or above the safe automated retry limit.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

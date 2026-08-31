@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_3e46375e9a25_1788178359",
+  "created_at": "2026-08-31T12:12:39.925810+00:00",
+  "transaction": {
+    "transaction_id": "txn_3e46375e9a25",
+    "customer_id": "cust_00014",
+    "amount": 284.58,
+    "currency": "USD",
+    "payment_method": "netbanking",
+    "status": "failed",
+    "failure_code": "bank_decline",
+    "retry_count": 1,
+    "customer_tenure_days": 181,
+    "previous_successful_payments": 46,
+    "is_subscription": false,
+    "hour_of_day": 9,
+    "day_of_week": 0,
+    "amount_vs_customer_avg": 0.638034962750386,
+    "days_since_last_failure": 9999.0,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.7916666666666666,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "medium"
+  },
+  "scores": {
+    "combined_confidence": 0.3776,
+    "rule_based_confidence": 0.55,
+    "ml_confidence": 0.2051,
+    "recommended_action": "retry_payment",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Combined confidence 0.38 is below the autonomous action threshold of 0.70.",
+  "status": "open"
+}

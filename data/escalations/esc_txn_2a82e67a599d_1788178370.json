@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_2a82e67a599d_1788178370",
+  "created_at": "2026-08-31T12:12:50.224879+00:00",
+  "transaction": {
+    "transaction_id": "txn_2a82e67a599d",
+    "customer_id": "cust_00057",
+    "amount": 193.58,
+    "currency": "INR",
+    "payment_method": "upi",
+    "status": "failed",
+    "failure_code": "network_error",
+    "retry_count": 0,
+    "customer_tenure_days": 1479,
+    "previous_successful_payments": 53,
+    "is_subscription": false,
+    "hour_of_day": 14,
+    "day_of_week": 4,
+    "amount_vs_customer_avg": 0.44448696557319334,
+    "days_since_last_failure": 1.0326388888888889,
+    "failure_rate_30d": 0.6666666666666666,
+    "retry_success_rate_by_code": 1.0,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "medium"
+  },
+  "scores": {
+    "combined_confidence": 0.3253,
+    "rule_based_confidence": 0.48,
+    "ml_confidence": 0.1706,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "This customer has failed a high proportion of attempts recently, lowering confidence in any single automated action. Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_96fc6c53ea1c_1788178264",
+  "created_at": "2026-08-31T12:11:04.049077+00:00",
+  "transaction": {
+    "transaction_id": "txn_96fc6c53ea1c",
+    "customer_id": "cust_00076",
+    "amount": 411.49,
+    "currency": "INR",
+    "payment_method": "card",
+    "status": "failed",
+    "failure_code": "network_error",
+    "retry_count": 1,
+    "customer_tenure_days": 243,
+    "previous_successful_payments": 24,
+    "is_subscription": false,
+    "hour_of_day": 17,
+    "day_of_week": 0,
+    "amount_vs_customer_avg": 1.0251795872607232,
+    "days_since_last_failure": 71.42777777777778,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.8173913043478261,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.5829,
+    "rule_based_confidence": 0.8,
+    "ml_confidence": 0.3658,
+    "recommended_action": "retry_payment",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Rule-based (0.8) and ML (0.3658) scores disagree by 0.43, exceeding the max_score_disagreement threshold.",
+  "status": "open"
+}

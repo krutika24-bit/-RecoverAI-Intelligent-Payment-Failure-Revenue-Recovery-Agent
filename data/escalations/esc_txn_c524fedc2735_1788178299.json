@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_c524fedc2735_1788178299",
+  "created_at": "2026-08-31T12:11:39.108319+00:00",
+  "transaction": {
+    "transaction_id": "txn_c524fedc2735",
+    "customer_id": "cust_00184",
+    "amount": 30.34,
+    "currency": "USD",
+    "payment_method": "card",
+    "status": "failed",
+    "failure_code": "card_expired",
+    "retry_count": 2,
+    "customer_tenure_days": 162,
+    "previous_successful_payments": 4,
+    "is_subscription": false,
+    "hour_of_day": 13,
+    "day_of_week": 4,
+    "amount_vs_customer_avg": 0.02616464582003829,
+    "days_since_last_failure": 74.17013888888889,
+    "failure_rate_30d": 1.0,
+    "retry_success_rate_by_code": 0.839622641509434,
+    "is_high_risk_failure_code": 1,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.3977,
+    "rule_based_confidence": 0.12,
+    "ml_confidence": 0.6753,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "This customer has failed a high proportion of attempts recently, lowering confidence in any single automated action. Retry count is already at or above the safe automated retry limit.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_51c66586d743_1788178362",
+  "created_at": "2026-08-31T12:12:42.657421+00:00",
+  "transaction": {
+    "transaction_id": "txn_51c66586d743",
+    "customer_id": "cust_00027",
+    "amount": 360.4,
+    "currency": "USD",
+    "payment_method": "upi",
+    "status": "failed",
+    "failure_code": "insufficient_funds",
+    "retry_count": 2,
+    "customer_tenure_days": 1189,
+    "previous_successful_payments": 19,
+    "is_subscription": false,
+    "hour_of_day": 23,
+    "day_of_week": 3,
+    "amount_vs_customer_avg": 0.6873874698648113,
+    "days_since_last_failure": 134.76875,
+    "failure_rate_30d": 1.0,
+    "retry_success_rate_by_code": 0.6785714285714286,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.1623,
+    "rule_based_confidence": 0.21,
+    "ml_confidence": 0.1145,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "This customer has failed a high proportion of attempts recently, lowering confidence in any single automated action. Retry count is already at or above the safe automated retry limit.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

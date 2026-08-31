@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_7e2db2e18f86_1788178362",
+  "created_at": "2026-08-31T12:12:42.508018+00:00",
+  "transaction": {
+    "transaction_id": "txn_7e2db2e18f86",
+    "customer_id": "cust_00026",
+    "amount": 432.86,
+    "currency": "USD",
+    "payment_method": "emi",
+    "status": "failed",
+    "failure_code": "bank_decline",
+    "retry_count": 0,
+    "customer_tenure_days": 483,
+    "previous_successful_payments": 8,
+    "is_subscription": false,
+    "hour_of_day": 20,
+    "day_of_week": 2,
+    "amount_vs_customer_avg": 0.3663082684595039,
+    "days_since_last_failure": 133.83541666666667,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.7916666666666666,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.3627,
+    "rule_based_confidence": 0.55,
+    "ml_confidence": 0.1753,
+    "recommended_action": "retry_payment",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Rule-based (0.55) and ML (0.1753) scores disagree by 0.37, exceeding the max_score_disagreement threshold.",
+  "status": "open"
+}

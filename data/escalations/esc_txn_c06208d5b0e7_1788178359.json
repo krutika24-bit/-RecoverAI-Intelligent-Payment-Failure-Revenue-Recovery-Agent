@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_c06208d5b0e7_1788178359",
+  "created_at": "2026-08-31T12:12:39.325073+00:00",
+  "transaction": {
+    "transaction_id": "txn_c06208d5b0e7",
+    "customer_id": "cust_00011",
+    "amount": 179.65,
+    "currency": "INR",
+    "payment_method": "upi",
+    "status": "failed",
+    "failure_code": "fraud_suspected",
+    "retry_count": 2,
+    "customer_tenure_days": 1310,
+    "previous_successful_payments": 51,
+    "is_subscription": false,
+    "hour_of_day": 23,
+    "day_of_week": 4,
+    "amount_vs_customer_avg": 0.27147468251137885,
+    "days_since_last_failure": 137.54236111111112,
+    "failure_rate_30d": 1.0,
+    "retry_success_rate_by_code": 0.875,
+    "is_high_risk_failure_code": 1,
+    "clv_bucket": "high"
+  },
+  "scores": {
+    "combined_confidence": 0.0958,
+    "rule_based_confidence": 0.05,
+    "ml_confidence": 0.1417,
+    "recommended_action": "escalate_to_human",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Transaction was flagged as suspected fraud \u2014 this must always go to a human, never an automated action.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Action 'escalate_to_human' is always permitted.",
+  "status": "open"
+}

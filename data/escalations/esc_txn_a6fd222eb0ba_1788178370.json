@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_a6fd222eb0ba_1788178370",
+  "created_at": "2026-08-31T12:12:50.207699+00:00",
+  "transaction": {
+    "transaction_id": "txn_a6fd222eb0ba",
+    "customer_id": "cust_00057",
+    "amount": 977.53,
+    "currency": "USD",
+    "payment_method": "emi",
+    "status": "failed",
+    "failure_code": "network_error",
+    "retry_count": 1,
+    "customer_tenure_days": 253,
+    "previous_successful_payments": 8,
+    "is_subscription": false,
+    "hour_of_day": 13,
+    "day_of_week": 3,
+    "amount_vs_customer_avg": 2.244546665237957,
+    "days_since_last_failure": 9999.0,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 1.0,
+    "is_high_risk_failure_code": 0,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.6614,
+    "rule_based_confidence": 0.8,
+    "ml_confidence": 0.5227,
+    "recommended_action": "retry_payment",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Failure code suggests a transient/technical issue that often resolves on retry.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Combined confidence 0.66 is below the autonomous action threshold of 0.70.",
+  "status": "open"
+}

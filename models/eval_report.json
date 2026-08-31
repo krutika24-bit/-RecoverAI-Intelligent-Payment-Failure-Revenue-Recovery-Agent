@@ -1,0 +1,41 @@
+{
+  "n_train": 426,
+  "n_test": 142,
+  "accuracy": 0.7465,
+  "precision": 0.64,
+  "recall": 0.3721,
+  "auc": 0.832,
+  "confusion_matrix": [
+    [
+      90,
+      9
+    ],
+    [
+      27,
+      16
+    ]
+  ],
+  "top_features_overall": [
+    [
+      "failure_code_network_error",
+      0.2981
+    ],
+    [
+      "amount",
+      0.1161
+    ],
+    [
+      "previous_successful_payments",
+      0.0871
+    ],
+    [
+      "amount_vs_customer_avg",
+      0.0852
+    ],
+    [
+      "customer_tenure_days",
+      0.0645
+    ]
+  ],
+  "note": "Trained on SYNTHETIC labels \u2014 see docs/LIMITATIONS.md"
+}

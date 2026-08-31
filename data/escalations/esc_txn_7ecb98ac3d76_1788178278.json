@@ -1,0 +1,49 @@
+{
+  "ticket_id": "esc_txn_7ecb98ac3d76_1788178278",
+  "created_at": "2026-08-31T12:11:18.193445+00:00",
+  "transaction": {
+    "transaction_id": "txn_7ecb98ac3d76",
+    "customer_id": "cust_00114",
+    "amount": 710.47,
+    "currency": "USD",
+    "payment_method": "wallet",
+    "status": "failed",
+    "failure_code": "card_expired",
+    "retry_count": 0,
+    "customer_tenure_days": 1388,
+    "previous_successful_payments": 3,
+    "is_subscription": false,
+    "hour_of_day": 9,
+    "day_of_week": 3,
+    "amount_vs_customer_avg": 0.7140193903896268,
+    "days_since_last_failure": 44.56736111111111,
+    "failure_rate_30d": 0.5,
+    "retry_success_rate_by_code": 0.839622641509434,
+    "is_high_risk_failure_code": 1,
+    "clv_bucket": "low"
+  },
+  "scores": {
+    "combined_confidence": 0.1155,
+    "rule_based_confidence": 0.2,
+    "ml_confidence": 0.0309,
+    "recommended_action": "send_reminder",
+    "scoring_mode": "rule_based_plus_ml",
+    "explanation": "Card has expired \u2014 a blind retry will not succeed; the customer needs to update payment details.",
+    "ml_top_features": [
+      [
+        "failure_code_network_error",
+        0.2981
+      ],
+      [
+        "amount",
+        0.1161
+      ],
+      [
+        "previous_successful_payments",
+        0.0871
+      ]
+    ]
+  },
+  "reason_for_escalation": "Combined confidence 0.12 is below the autonomous action threshold of 0.70.",
+  "status": "open"
+}

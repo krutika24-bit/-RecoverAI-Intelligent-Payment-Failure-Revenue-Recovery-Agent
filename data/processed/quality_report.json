@@ -1,0 +1,21 @@
+{
+  "rows_in": 2000,
+  "rows_clean": 1906,
+  "rows_rejected": 74,
+  "rejection_rate_pct": 3.7,
+  "missing_pct_by_column": {
+    "transaction_id": 0.0,
+    "customer_id": 0.0,
+    "amount": 0.0,
+    "currency": 0.0,
+    "payment_method": 0.0,
+    "status": 0.0,
+    "failure_code": 70.2,
+    "failure_reason": 70.2,
+    "attempted_at": 0.0,
+    "retry_count": 0.0,
+    "customer_tenure_days": 0.0,
+    "previous_successful_payments": 0.0,
+    "is_subscription": 0.0
+  }
+}
