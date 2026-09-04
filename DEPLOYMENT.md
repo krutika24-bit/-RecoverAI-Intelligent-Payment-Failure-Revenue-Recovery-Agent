@@ -1,110 +1,142 @@
 # Deployment Guide for RecoverAI
 
-## Bundle Size Issue (505 MB → 500 MB limit)
+## ⚠️ Bundle Size Issue: Why 505 MB?
 
-Your application exceeds the AWS Lambda 500 MB size limit. Here's how to fix it:
+Your application includes:
+- **pandas** (100+ MB) 
+- **scikit-learn** (150+ MB)
+- **numpy** (50+ MB)
+- **Other deps** (100+ MB)
 
-### ✅ Solution: Use Lambda Layers
+**Total = ~400+ MB of dependencies alone**, exceeding Lambda's 500 MB limit.
 
-**Step 1: Create a Lambda Layer for Dependencies**
+---
 
+## ✅ Recommended Solutions
+
+### **Option 1: Docker Container (Best for your use case)**
+
+Use Docker to deploy anywhere without size restrictions.
+
+**Local Testing:**
 ```bash
-# Install dependencies in isolated directory
-mkdir -p lambda_layer/python
-pip install -r requirements.txt -t lambda_layer/python \
-  --platform manylinux2014_x86_64 \
-  --implementation cp \
-  --python 3.11 \
-  --only-binary=:all: \
-  --no-cache-dir
-
-# Create ZIP for Lambda Layer
-zip -r recoverai-dependencies.zip lambda_layer/
-```
-
-**Step 2: Deploy Layer to AWS Lambda**
-
-```bash
-aws lambda publish-layer-version \
-  --layer-name recoverai-deps \
-  --zip-file fileb://recoverai-dependencies.zip \
-  --compatible-runtimes python3.11 \
-  --region us-east-1
-```
-
-**Step 3: Deploy Function Code**
-
-```bash
-# Build only code package
-zip -r recoverai-function.zip src/ main.py deployment.py \
-  --exclude "tests/*" "__pycache__/*" "*.pyc"
-
-aws lambda create-function \
-  --function-name recoverai-api \
-  --runtime python3.11 \
-  --role arn:aws:iam::YOUR_ACCOUNT:role/lambda-role \
-  --handler deployment.lambda_handler \
-  --zip-file fileb://recoverai-function.zip \
-  --layers arn:aws:lambda:us-east-1:ACCOUNT:layer:recoverai-deps:1 \
-  --environment Variables="{AUDIT_DB_PATH=/tmp/audit.db,MODEL_PATH=/tmp/models/risk_model.joblib}" \
-  --timeout 60 \
-  --memory-size 512
-```
-
-### 📊 Size Breakdown
-
-| Component | Size |
-|-----------|------|
-| Dependencies (Layer) | ~400 MB |
-| Source Code | ~5 MB |
-| **Total** | **~405 MB** ✅ |
-
-### 🚀 Alternative Deployment Options
-
-**Option 1: Docker Container (AWS ECR)**
-```bash
+# Build & run locally
 docker build -t recoverai .
-aws ecr create-repository --repository-name recoverai
-docker tag recoverai:latest ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/recoverai:latest
-docker push ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/recoverai:latest
+docker run -p 8000:8000 -e RECOVERAI_API_KEY=your-key recoverai
+curl http://localhost:8000/health
 ```
 
-**Option 2: Google Cloud Run**
+**Deploy to AWS:**
+
 ```bash
-gcloud run deploy recoverai \
-  --source . \
-  --platform managed \
-  --region us-central1 \
-  --memory 512Mi
+# 1. Push to AWS ECR
+chmod +x scripts/deploy-ecr.sh
+./scripts/deploy-ecr.sh
+
+# 2. Option A: AWS AppRunner (easiest)
+aws apprunner create-service \
+  --service-name recoverai-api \
+  --source-configuration ImageRepository={ImageIdentifier=$ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/recoverai:latest,ImageRepositoryType=ECR}
+
+# 2. Option B: AWS ECS (more control)
+# Create task definition, then deploy service
+
+# 2. Option C: AWS EC2 (full control)
+# Launch EC2, pull image, run container
 ```
 
-**Option 3: Heroku**
+**Deploy to Google Cloud Run (Simplest):**
+```bash
+gcloud run deploy recoverai-api \
+  --source . \
+  --region us-central1 \
+  --set-env-vars RECOVERAI_API_KEY=your-key \
+  --memory 2Gi \
+  --timeout 3600
+```
+
+**Deploy to Heroku:**
 ```bash
 heroku create recoverai-api
-git push heroku main
-```
-
-### 📝 Files Created
-
-- `requirements-prod.txt` - Minimal dependencies
-- `requirements-dev.txt` - All dependencies for local development
-- `deployment.py` - Lambda handler and cloud function adapters
-- `pyproject.toml` - Modular dependency management
-- `scripts/build-serverless.sh` - Automated build script
-
-### ⚙️ Configuration
-
-Set environment variables:
-```bash
-RECOVERAI_API_KEY=your-secret-key
-AUDIT_DB_PATH=/tmp/audit.db  # Use /tmp for Lambda
-MODEL_PATH=/tmp/models/risk_model.joblib
+heroku container:push web
+heroku container:release web
+heroku config:set RECOVERAI_API_KEY=your-key
 ```
 
 ---
 
-**Need help?** Run the build script:
+### **Option 2: Lambda with Slim Requirements** (if you must use Lambda)
+
+Remove ML dependencies and load them from a Lambda Layer or S3:
+
 ```bash
-chmod +x scripts/build-serverless.sh
-./scripts/build-serverless.sh
+# Create a minimal function without pandas/sklearn
+pip install -r requirements-prod.txt
+
+# Deploy
+zip -r recoverai-slim.zip src/ main.py deployment.py
+aws lambda create-function \
+  --function-name recoverai-api \
+  --runtime python3.11 \
+  --handler deployment.lambda_handler \
+  --zip-file fileb://recoverai-slim.zip \
+  --timeout 60 \
+  --memory-size 256
 ```
+
+---
+
+### **Option 3: Separated Microservices** (Advanced)
+
+Split into two functions:
+- **API Service** (Lambda) - handles requests
+- **ML Service** (SageMaker/ECS) - handles ML tasks
+
+---
+
+## 🚀 Quick Start Commands
+
+**Docker:**
+```bash
+docker build -t recoverai .
+docker-compose up -d
+```
+
+**Google Cloud Run:**
+```bash
+gcloud run deploy recoverai-api --source .
+```
+
+**Heroku:**
+```bash
+git push heroku main
+```
+
+---
+
+## 📊 Size Comparison
+
+| Option | Size Limit | ML Support | Cost | Ease |
+|--------|-----------|-----------|------|------|
+| Lambda | 500 MB ❌ | Limited | Low | ⭐ |
+| **Docker/ECR** | Unlimited ✅ | Full | Low | ⭐⭐ |
+| **Cloud Run** | 8 GB ✅ | Full | Very Low | ⭐⭐⭐ |
+| Heroku | 500 MB | Limited | Medium | ⭐⭐⭐ |
+| EC2 | Unlimited | Full | Medium | ⭐ |
+
+---
+
+## 🎯 My Recommendation
+
+**Use Google Cloud Run** because:
+- ✅ No size limits
+- ✅ Full ML support (pandas, sklearn)
+- ✅ Auto-scaling
+- ✅ Cheapest for variable traffic
+- ✅ Deploy in 1 command
+
+```bash
+gcloud run deploy recoverai-api --source .
+```
+
+That's it! 🎉
